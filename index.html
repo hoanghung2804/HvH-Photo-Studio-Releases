@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HvH Photo Studio v4.5.0 — Offline RAW, GPU &amp; Portrait AI Editor</title>
+  <meta name="description" content="Pay once, own forever. Non-destructive RAW development, GPU OpenCL color pipeline, DirectML offline AI portrait retouching, hair &amp; clothing wrinkle removal — no subscriptions, no per-export credits." />
+  <link rel="icon" type="image/png" href="assets/hvh-studio.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/hvh-studio.png" alt="HvH Photo Studio logo" />
+        <span>HvH Photo Studio</span>
+        <span class="ver">v4.5.0</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#compare" data-i18n="nav_compare">Compare</a>
+        <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+        <a href="#download" data-i18n="nav_download">Download</a>
+        <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">VI / EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill" data-i18n="hero_pill">Windows 10/11 64-bit · 100% Offline · No Credits</div>
+          <h1 data-i18n="hero_title">Pro RAW &amp; Portrait AI.<br />Pay Once. Edit Forever.</h1>
+          <p class="lead" data-i18n="hero_lead">
+            Skip monthly subscriptions and per-export AI credits. HvH Photo Studio brings GPU OpenCL color processing, ONNX DirectML offline AI, Hair &amp; Clothing Wrinkle AI, Batch Portraits, and Lightroom .xmp support straight to your PC.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/hoanghung2804/HvH-Photo-Studio-Releases/releases/download/v4.5.0/HvH_Photo_Studio_v4.5.0_Windows.zip" data-i18n="hero_cta_dl">Download Free v4.5.0 (248 MB)</a>
+            <a class="btn btn-secondary" href="#pricing" data-i18n="hero_cta_buy">Get Pro Lifetime — $19 Founder</a>
+          </div>
+          <div class="hero-meta" data-i18n="hero_meta">✓ 1,116/1,116 Automated Tests Passed &nbsp;·&nbsp; ✓ Works Offline &nbsp;·&nbsp; ✓ SHA-256 Verified</div>
+        </div>
+        <div class="hero-card">
+          <img src="assets/hvh-brand-logo.png" alt="HvH Photo Studio" class="hero-logo" />
+          <div class="stats-grid">
+            <div class="stat">
+              <strong>3.89×</strong>
+              <span data-i18n="stat_gpu">GPU OpenCL Color Speedup</span>
+            </div>
+            <div class="stat">
+              <strong>0</strong>
+              <span data-i18n="stat_credits">Per-Export AI Credits</span>
+            </div>
+            <div class="stat">
+              <strong>60</strong>
+              <span data-i18n="stat_looks">Film &amp; Studio Color Looks</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span data-i18n="stat_offline">Private &amp; Local Offline</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="sec-title" data-i18n="feat_title">Built for Real Photographers &amp; Studios</h2>
+        <p class="sec-sub" data-i18n="feat_sub">Everything you need from RAW ingest to client-ready delivery — fast even on mid-range laptops.</p>
+        <div class="cards">
+          <article class="card">
+            <h3 data-i18n="f1_t">GPU Compute Color Pipeline</h3>
+            <p data-i18n="f1_d">Self-verified OpenCL fused pixel graph handles Exposure, WB, Highlights/Shadows, Log-Pivot Contrast, Vibrance &amp; Calibration with ≤ 3.1e-6 float32 parity and automatic CPU fallback.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="f2_t">ONNX DirectML Offline AI</h3>
+            <p data-i18n="f2_d">Accelerate RAW denoising, portrait matting, and large object removal (LaMa inpaint) directly on NVIDIA/AMD/Intel GPUs — zero cloud uploads, full client privacy.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="f3_t">Portrait Studio: Hair &amp; Clothing AI</h3>
+            <p data-i18n="f3_d">6-tab Studio covering Face, Makeup, Background, 1-click Clothing Wrinkle Removal (preserving prints &amp; fabric weave), Body/Liquify, and Stray/Frizz Hair AI restoration.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="f4_t">Batch Portrait, Cull v2 &amp; Tethering</h3>
+            <p data-i18n="f4_d">Rank bursts by sharpness &amp; smile score, match skin tones in Oklab, apply reusable Smart Portrait Recipes across entire shoots, and shoot tethered with live client review.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="f5_t">Boolean Layer Masking</h3>
+            <p data-i18n="f5_d">Stack up to 16 local layers with Add, Union, Subtract &amp; Intersect boolean ops, drag-and-drop ordering, shape inspector, and Luminance / Color / Point Color range controls.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="f6_t">XMP, 3D LUT &amp; .hvhpack Ecosystem</h3>
+            <p data-i18n="f6_d">Bidirectional Adobe Lightroom / ACR .xmp import &amp; export, .cube 3D LUT loading/exporting, and shareable v2 extension bundles combining presets, LUTs &amp; portrait recipes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="section section-alt">
+      <div class="container">
+        <h2 class="sec-title" data-i18n="cmp_title">Why Studios Switch to HvH Photo Studio</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="cmp_col_feat">Capability</th>
+                <th class="hl">HvH Photo Studio Pro</th>
+                <th>Adobe Lightroom</th>
+                <th>Evoto AI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="cmp_price">Pricing Model</td>
+                <td class="hl"><strong data-i18n="cmp_hvh_price">One-time ($19 Founder / 299K VND)</strong></td>
+                <td data-i18n="cmp_lr_price">$120+/year subscription</td>
+                <td data-i18n="cmp_ev_price">Pay per exported photo</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_offline">100% Offline Editing</td>
+                <td class="hl">✓</td>
+                <td>Partial</td>
+                <td>✗ (Cloud required)</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_wrinkle">Clothing Wrinkle &amp; Hair AI</td>
+                <td class="hl">✓ Unlimited</td>
+                <td>Manual / Limited</td>
+                <td>✓ Costs credits</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_xmp">Lightroom .xmp &amp; .cube LUT</td>
+                <td class="hl">✓ Built-in</td>
+                <td>✓ Native</td>
+                <td>Limited</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_gpu">DirectML GPU + OpenCL</td>
+                <td class="hl">✓ Included</td>
+                <td>✓</td>
+                <td>Cloud / Hybrid</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <h2 class="sec-title" data-i18n="price_title">Simple, Honest Pricing</h2>
+        <p class="sec-sub" data-i18n="price_sub">Activate offline with a cryptographically signed Ed25519 license key (`HVH1-...`). No login required.</p>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <h3 data-i18n="p_free_t">Free Community</h3>
+            <div class="price">$0</div>
+            <p class="price-note" data-i18n="p_free_n">Free forever</p>
+            <ul>
+              <li data-i18n="p_free_1">Full non-destructive RAW develop</li>
+              <li data-i18n="p_free_2">Light, Color, HSL, Curves &amp; 60 Looks</li>
+              <li data-i18n="p_free_3">Smart Culling &amp; .xmp / .cube support</li>
+              <li data-i18n="p_free_4">JPEG / PNG / WebP export</li>
+            </ul>
+            <a class="btn btn-secondary full" href="https://github.com/hoanghung2804/HvH-Photo-Studio-Releases/releases/download/v4.5.0/HvH_Photo_Studio_v4.5.0_Windows.zip" data-i18n="p_free_btn">Download Free</a>
+          </div>
+
+          <div class="price-card featured">
+            <div class="badge" data-i18n="p_pro_badge">Founder Launch · -50%</div>
+            <h3 data-i18n="p_pro_t">Pro Lifetime</h3>
+            <div class="price"><span data-i18n="p_pro_amt">$19</span> <small class="strike">$39</small></div>
+            <p class="price-note" data-i18n="p_pro_n">299.000₫ VN · 1 Seat · One-time</p>
+            <ul>
+              <li data-i18n="p_pro_1">Everything in Free + All AI Modules</li>
+              <li data-i18n="p_pro_2">Hair AI &amp; Clothing Wrinkle AI (Unlimited)</li>
+              <li data-i18n="p_pro_3">Batch Portrait AI &amp; Studio Tethering Pro</li>
+              <li data-i18n="p_pro_4">Boolean Masks, HDR Export &amp; DirectML GPU</li>
+            </ul>
+            <button class="btn btn-primary full" type="button" data-buy="pro" data-i18n="p_pro_btn">Buy Pro Lifetime</button>
+          </div>
+
+          <div class="price-card">
+            <h3 data-i18n="p_st_t">Studio Team</h3>
+            <div class="price"><span data-i18n="p_st_amt">$79</span></div>
+            <p class="price-note" data-i18n="p_st_n">1.990.000₫ VN · Up to 5 Seats</p>
+            <ul>
+              <li data-i18n="p_st_1">All Pro Lifetime features on 5 PCs</li>
+              <li data-i18n="p_st_2">Commercial wedding &amp; lookbook studio license</li>
+              <li data-i18n="p_st_3">Priority onboarding &amp; preset setup</li>
+              <li data-i18n="p_st_4">Custom .hvhpack brand recipe support</li>
+            </ul>
+            <button class="btn btn-secondary full" type="button" data-buy="studio" data-i18n="p_st_btn">Order Studio License</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section section-alt">
+      <div class="container">
+        <h2 class="sec-title" data-i18n="dl_title">Verified Download &amp; Integrity</h2>
+        <div class="dl-box">
+          <div>
+            <strong>HvH_Photo_Studio_v4.5.0_Windows.zip</strong>
+            <span class="muted">248.54 MB · Windows 10/11 64-bit · Extract &amp; run <code>Cai_dat_HvH.cmd</code></span>
+            <div class="hash">SHA-256: <code>c4ea517f1d36ef64f322c7131707756f98d293308c94583d2ac7488ea2644cd3</code></div>
+          </div>
+          <div class="dl-actions">
+            <a class="btn btn-primary" href="https://github.com/hoanghung2804/HvH-Photo-Studio-Releases/releases/download/v4.5.0/HvH_Photo_Studio_v4.5.0_Windows.zip" data-i18n="dl_btn">Download ZIP</a>
+            <a class="btn btn-secondary" href="https://github.com/hoanghung2804/HvH-Photo-Studio-Releases/releases/tag/v4.5.0" data-i18n="dl_rel">Release Notes</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 HvH Photo Studio · Vo Ngoc Hoang Hung</span>
+      <div class="footer-links">
+        <a href="mailto:hoanghungfcb28@gmail.com">hoanghungfcb28@gmail.com</a>
+        <a href="https://github.com/hoanghung2804/HvH-Photo-Studio-Releases/issues" data-i18n="foot_support">Support &amp; Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="orderDialog" class="order-dialog">
+    <h3 id="orderTitle">Get HvH Photo Studio Pro</h3>
+    <p id="orderDesc" data-i18n="dlg_desc">
+      Payment links (Lemon Squeezy for global cards &amp; VietQR for Vietnam) can be configured in <code>app.js</code>. Contact us directly to receive your signed offline <code>HVH1-...</code> license key immediately after payment.
+    </p>
+    <div class="dlg-actions">
+      <a class="btn btn-primary" href="mailto:hoanghungfcb28@gmail.com?subject=HvH%20Photo%20Studio%20Pro%20License" data-i18n="dlg_email">Request Key via Email</a>
+      <button class="btn btn-secondary" type="button" id="closeDialog" data-i18n="dlg_close">Close</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
