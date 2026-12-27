@@ -115,6 +115,7 @@ const VI_TEXT = {
   chk_amount: "Số tiền",
   chk_code: "Nội dung CK",
   chk_copy: "Sao chép",
+  chk_payos_open: "Mở trang thanh toán PayOS ↗",
   chk_waiting: "Đang chờ ngân hàng xác nhận giao dịch…",
   chk_vn_fallback: "Hệ thống VietQR tự động chưa được kết nối webhook ngân hàng. Vui lòng gửi email kèm gói đã chọn để nhận khóa bản quyền ngoại tuyến <code>HVH1-...</code> ngay.",
   chk_paid_title: "✓ Đã xác nhận thanh toán — Khóa bản quyền đã sẵn sàng!",
@@ -308,6 +309,15 @@ async function handleGenerateVietQr() {
           document.getElementById("qrAmount").textContent = `${Number(order.amount_vnd).toLocaleString("vi-VN")}₫`;
           document.getElementById("qrAmountRaw").textContent = String(order.amount_vnd);
           document.getElementById("qrNote").textContent = order.transfer_content;
+          const payosLink = document.getElementById("payosCheckoutLink");
+          if (payosLink) {
+            if (order.checkout_url) {
+              payosLink.href = order.checkout_url;
+              payosLink.hidden = false;
+            } else {
+              payosLink.hidden = true;
+            }
+          }
           if (intro) intro.hidden = true;
           if (fallback) fallback.hidden = true;
           if (result) result.hidden = false;
@@ -398,11 +408,13 @@ function resetCheckoutDialog() {
   const fallbackIntl = document.getElementById("intlFallback");
   const licenseBox = document.getElementById("licenseBox");
   const errEl = document.getElementById("formError");
+  const payosLink = document.getElementById("payosCheckoutLink");
   if (intro) intro.hidden = false;
   if (result) result.hidden = true;
   if (fallbackVn) fallbackVn.hidden = true;
   if (fallbackIntl) fallbackIntl.hidden = true;
   if (licenseBox) licenseBox.hidden = true;
+  if (payosLink) payosLink.hidden = true;
   if (errEl) errEl.hidden = true;
 }
 
