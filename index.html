@@ -37,7 +37,7 @@
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="https://github.com/hoanghung2804/HvH-Photo-Studio-Releases/releases/download/v4.5.1/HvH_Photo_Studio_v4.5.1_Windows.zip" data-i18n="hero_cta_dl">Download Free v4.5.1 (249 MB)</a>
-            <a class="btn btn-secondary" href="#pricing" data-i18n="hero_cta_buy">Get Pro Lifetime — $19 Founder</a>
+            <a class="btn btn-secondary" href="#pricing" data-i18n="hero_cta_buy">Get Pro Lifetime — $10 Founder</a>
           </div>
           <div class="hero-meta" data-i18n="hero_meta">✓ 1,122/1,122 Automated Tests Passed &nbsp;·&nbsp; ✓ Works Offline &nbsp;·&nbsp; ✓ SHA-256 Verified</div>
         </div>
@@ -114,7 +114,7 @@
             <tbody>
               <tr>
                 <td data-i18n="cmp_price">Pricing Model</td>
-                <td class="hl"><strong data-i18n="cmp_hvh_price">One-time ($19 Founder / 299K VND)</strong></td>
+                <td class="hl"><strong data-i18n="cmp_hvh_price">One-time ($10 Founder / 149K VND)</strong></td>
                 <td data-i18n="cmp_lr_price">$120+/year subscription</td>
                 <td data-i18n="cmp_ev_price">Pay per exported photo</td>
               </tr>
@@ -169,8 +169,8 @@
           <div class="price-card featured">
             <div class="badge" data-i18n="p_pro_badge">Founder Launch · -50%</div>
             <h3 data-i18n="p_pro_t">Pro Lifetime</h3>
-            <div class="price"><span data-i18n="p_pro_amt">$19</span> <small class="strike">$39</small></div>
-            <p class="price-note" data-i18n="p_pro_n">299.000₫ VN · 1 Seat · One-time</p>
+            <div class="price"><span data-i18n="p_pro_amt">$10</span> <small class="strike">$20</small></div>
+            <p class="price-note" data-i18n="p_pro_n">149.000₫ VN · 1 Seat · One-time</p>
             <ul>
               <li data-i18n="p_pro_1">Everything in Free + All AI Modules</li>
               <li data-i18n="p_pro_2">Hair AI &amp; Clothing Wrinkle AI (Unlimited)</li>
@@ -182,8 +182,8 @@
 
           <div class="price-card">
             <h3 data-i18n="p_st_t">Studio Team</h3>
-            <div class="price"><span data-i18n="p_st_amt">$79</span></div>
-            <p class="price-note" data-i18n="p_st_n">1.990.000₫ VN · Up to 5 Seats</p>
+            <div class="price"><span data-i18n="p_st_amt">$30</span> <small class="strike">$60</small></div>
+            <p class="price-note" data-i18n="p_st_n">299.000₫ VN · Up to 5 Seats</p>
             <ul>
               <li data-i18n="p_st_1">All Pro Lifetime features on 5 PCs</li>
               <li data-i18n="p_st_2">Commercial wedding &amp; lookbook studio license</li>
@@ -224,13 +224,76 @@
     </div>
   </footer>
 
-  <dialog id="orderDialog" class="order-dialog">
-    <h3 id="orderTitle">Get HvH Photo Studio Pro</h3>
-    <p id="orderDesc" data-i18n="dlg_desc">
-      Payment links (Lemon Squeezy for global cards &amp; VietQR for Vietnam) can be configured in <code>app.js</code>. Contact us directly to receive your signed offline <code>HVH1-...</code> license key immediately after payment.
-    </p>
+  <dialog id="orderDialog" class="order-dialog checkout-modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="orderTitle">Get HvH Photo Studio Pro</h3>
+        <p id="orderPlanMeta" class="modal-meta">Pro Lifetime · 149.000₫ / $10 USD · 1 Seat</p>
+      </div>
+      <button class="icon-close" type="button" id="closeDialogX" aria-label="Close">✕</button>
+    </div>
+
+    <div class="form-grid">
+      <label class="field">
+        <span data-i18n="chk_email_lbl">Email to receive License Key</span>
+        <input id="buyerEmail" type="email" autocomplete="email" placeholder="you@studio.com" required />
+      </label>
+      <label class="field">
+        <span data-i18n="chk_name_lbl">Full Name / Studio Name</span>
+        <input id="buyerName" type="text" autocomplete="name" placeholder="Hoang Hung Studio" maxlength="120" />
+      </label>
+    </div>
+    <p id="formError" class="form-error" hidden></p>
+
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" type="button" role="tab" data-tab="vietqr" data-i18n="chk_tab_vn">VietQR (VN Bank)</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="intl" data-i18n="chk_tab_intl">Card / PayPal ($)</button>
+    </div>
+
+    <div id="paneVietqr" class="tab-pane active">
+      <div id="vietqrIntro">
+        <p class="pane-desc" data-i18n="chk_vn_desc">Instant QR transfer via any Vietnamese banking app (Vietcombank, MB, Techcombank, MoMo, ZaloPay…). Your offline Ed25519 license key is issued automatically as soon as payment clears.</p>
+        <button id="genQrBtn" class="btn btn-primary full" type="button" data-i18n="chk_vn_btn">Generate VietQR Payment Code</button>
+      </div>
+
+      <div id="vietqrResult" class="qr-result" hidden>
+        <div class="qr-wrap">
+          <img id="qrImage" alt="VietQR payment code" />
+        </div>
+        <div class="transfer-details">
+          <div class="copy-row"><span data-i18n="chk_bank">Bank</span><strong id="qrBank">—</strong></div>
+          <div class="copy-row"><span data-i18n="chk_acc">Account No.</span><div class="copy-val"><strong id="qrAccount">—</strong><button class="copy-btn" type="button" data-copy-target="qrAccount" data-i18n="chk_copy">Copy</button></div></div>
+          <div class="copy-row"><span data-i18n="chk_holder">Account Name</span><strong id="qrHolder">—</strong></div>
+          <div class="copy-row"><span data-i18n="chk_amount">Amount</span><div class="copy-val"><strong id="qrAmount">—</strong><button class="copy-btn" type="button" data-copy-target="qrAmountRaw" data-i18n="chk_copy">Copy</button></div></div>
+          <span id="qrAmountRaw" hidden></span>
+          <div class="copy-row"><span data-i18n="chk_code">Transfer Note</span><div class="copy-val"><code id="qrNote">—</code><button class="copy-btn" type="button" data-copy-target="qrNote" data-i18n="chk_copy">Copy</button></div></div>
+        </div>
+        <div id="qrStatus" class="status-pill waiting" data-i18n="chk_waiting">Waiting for bank transfer confirmation…</div>
+      </div>
+
+      <div id="vietqrFallback" class="fallback-box" hidden>
+        <p data-i18n="chk_vn_fallback">Automated VietQR is not connected to a live bank webhook yet. Email us your selected plan and transfer details to receive your offline <code>HVH1-...</code> license key immediately.</p>
+        <a id="vnFallbackMail" class="btn btn-secondary full" href="mailto:hoanghungfcb28@gmail.com?subject=HvH%20Photo%20Studio%20VietQR%20Order" data-i18n="dlg_email">Request Key via Email</a>
+      </div>
+
+      <div id="licenseBox" class="license-ready" hidden>
+        <strong data-i18n="chk_paid_title">✓ Payment Confirmed — Your License Key Is Ready!</strong>
+        <p class="pane-desc" data-i18n="chk_paid_desc">Open HvH Photo Studio → Help → License &amp; Activate Pro…, paste the key below and click Activate.</p>
+        <textarea id="issuedKeyText" readonly rows="3"></textarea>
+        <button id="copyKeyBtn" class="btn btn-primary full" type="button" data-i18n="chk_copy_key">Copy License Key</button>
+      </div>
+    </div>
+
+    <div id="paneIntl" class="tab-pane" hidden>
+      <p class="pane-desc" data-i18n="chk_intl_desc">Secure global checkout via Visa / Mastercard / Apple Pay / PayPal powered by Lemon Squeezy. Your offline Ed25519 license key is emailed automatically right after payment.</p>
+      <button id="intlPayBtn" class="btn btn-primary full" type="button" data-i18n="chk_intl_btn">Proceed to Secure Checkout</button>
+      <div id="intlFallback" class="fallback-box" hidden>
+        <p data-i18n="chk_intl_fallback">The international checkout URL is not configured yet. Contact us by email to complete payment and receive your signed offline <code>HVH1-...</code> license key immediately.</p>
+        <a id="intlFallbackMail" class="btn btn-secondary full" href="mailto:hoanghungfcb28@gmail.com?subject=HvH%20Photo%20Studio%20International%20License" data-i18n="dlg_email">Request Key via Email</a>
+      </div>
+    </div>
+
     <div class="dlg-actions">
-      <a class="btn btn-primary" href="mailto:hoanghungfcb28@gmail.com?subject=HvH%20Photo%20Studio%20Pro%20License" data-i18n="dlg_email">Request Key via Email</a>
       <button class="btn btn-secondary" type="button" id="closeDialog" data-i18n="dlg_close">Close</button>
     </div>
   </dialog>
